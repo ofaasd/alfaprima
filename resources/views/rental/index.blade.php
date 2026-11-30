@@ -1703,6 +1703,122 @@ main{padding-left:178px!important;padding-right:14px!important}
   #pengeluaran .card:has(#expenseRows) td{padding:5px 6px}
 }
 
+/* Kolom kendaraan terkait & penyesuaian Riwayat Pengeluaran */
+#pengeluaran #eCar:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  background:rgba(100,116,139,.12);
+}
+#pengeluaran .expense-vehicle-disabled label{opacity:.55}
+#pengeluaran .card:has(#expenseRows){
+  width:min(100%,880px);
+  padding:6px!important;
+  min-width:0!important;
+}
+#pengeluaran .card:has(#expenseRows) h3,
+#pengeluaran #expenseTotal{font-size:11px}
+#pengeluaran .card:has(#expenseRows) label{font-size:9px}
+#pengeluaran #expenseMonthFilter,
+#pengeluaran #qExpenseHistory{
+  height:29px;
+  padding:4px 7px;
+  font-size:10px;
+}
+#pengeluaran .card:has(#expenseRows) .tablewrap,
+#pengeluaran .card:has(#expenseRows) .table-wrap,
+#pengeluaran .card:has(#expenseRows) .table-container{
+  margin:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  box-sizing:border-box!important;
+}
+#pengeluaran .card:has(#expenseRows) table{
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  table-layout:fixed!important;
+  border-spacing:0;
+  font-size:10px!important;
+  line-height:1.25!important;
+  margin-right:0!important;
+}
+#pengeluaran .card:has(#expenseRows) th,
+#pengeluaran .card:has(#expenseRows) td{
+  font-size:10px!important;
+  line-height:1.25!important;
+  padding:3px 3px!important;
+  letter-spacing:-.1px;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  vertical-align:middle!important;
+  box-sizing:border-box!important;
+}
+#pengeluaran .card:has(#expenseRows) thead th:first-child,
+#pengeluaran .card:has(#expenseRows) tbody#expenseRows td:first-child{
+  width:15px!important;
+  min-width:15px!important;
+  max-width:15px!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+#pengeluaran .card:has(#expenseRows) th:nth-child(2),
+#pengeluaran .card:has(#expenseRows) td:nth-child(2){width:70px!important;min-width:70px!important;max-width:70px!important}
+#pengeluaran .card:has(#expenseRows) th:nth-child(3),
+#pengeluaran .card:has(#expenseRows) td:nth-child(3){width:70px!important;min-width:70px!important;max-width:70px!important}
+#pengeluaran .card:has(#expenseRows) th:nth-child(4),
+#pengeluaran .card:has(#expenseRows) td:nth-child(4){width:115px!important;min-width:115px!important;max-width:115px!important}
+#pengeluaran .card:has(#expenseRows) th:nth-child(5),
+#pengeluaran .card:has(#expenseRows) td:nth-child(5){width:110px!important;min-width:110px!important;max-width:110px!important}
+#pengeluaran .card:has(#expenseRows) th:nth-child(6),
+#pengeluaran .card:has(#expenseRows) td:nth-child(6){width:80px!important;min-width:80px!important;max-width:80px!important}
+#pengeluaran .card:has(#expenseRows) th:nth-child(7),
+#pengeluaran .card:has(#expenseRows) td:nth-child(7){width:100px!important;min-width:100px!important;max-width:100px!important}
+#pengeluaran .card:has(#expenseRows) td:nth-child(7),
+#pengeluaran .card:has(#expenseRows) td:nth-child(7) *{
+  white-space:nowrap!important;
+}
+#pengeluaran #expenseRows .actions{display:flex!important;flex-wrap:nowrap!important;gap:3px!important;white-space:nowrap!important}
+#pengeluaran #expenseRows .btn.small,
+#pengeluaran #expenseRows .actions .btn,
+#pengeluaran #expenseRows .actions button{
+  flex:0 0 auto!important;
+  min-height:20px!important;
+  padding:2px 5px!important;
+  font-size:9px!important;
+}
+#pengeluaran .expense-pagination{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px!important;
+  flex-wrap:wrap;
+  padding-top:5px!important;
+  font-size:10px!important;
+  color:var(--muted);
+}
+#pengeluaran .expense-pagination .btn{
+  min-height:25px;
+  padding:4px 8px;
+  font-size:10px!important;
+}
+#pengeluaran .expense-pagination .btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+@media(max-width:600px){
+  #pengeluaran .card:has(#expenseRows){padding:5px!important}
+  #pengeluaran .card:has(#expenseRows) th,
+  #pengeluaran .card:has(#expenseRows) td{padding:3px 2px!important}
+}
+
 
 /* Booking Sewa: formulir selalu tampil, bukan dropdown, dan ringkas */
 #booking #bookingFormContainer{
@@ -2103,19 +2219,21 @@ main{padding-left:178px!important;padding-right:14px!important}
 <div class="card no-print">
   <h3>Tambah Pengeluaran</h3>
   <form id="expenseForm">
+    <input type="hidden" id="eEditId" value="">
     <div class="formgrid">
       <div class="field"><label>Tanggal Pengeluaran</label><input type="date" id="eDate" required></div>
-      <div class="field"><label>Kategori Pengeluaran</label><select id="eCategory" required><option value="">Pilih kategori</option><option>BBM</option><option>Servis dan Perawatan</option><option>Tol dan Parkir</option><option>Asuransi dan Pajak</option><option>Cuci Mobil</option><option>Operasional</option><option>Lain-lain</option></select></div>
+      <div class="field"><label>Kategori Pengeluaran</label><select id="eCategory" required><option value="">Pilih kategori</option><option>BBM</option><option>Servis dan Perawatan</option><option>Tol dan Parkir</option><option>Asuransi dan Pajak</option><option>Cuci Mobil</option><option>Angsuran</option><option>Operasional</option><option>Lain-lain</option></select></div>
       <div class="field"><label>Nominal Pengeluaran (Rp)</label><input type="number" id="eAmount" min="1" required></div>
       <div class="field"><label>Kendaraan terkait (opsional)</label><select id="eCar"><option value="">Biaya umum usaha</option></select></div>
       <div class="field" style="grid-column:span 2"><label>Keterangan</label><input id="eNote" placeholder="Contoh: ganti oli Innova Reborn"></div>
     </div>
-    <div class="row" style="margin-top:12px"><button class="btn primary" type="submit">Simpan Pengeluaran</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="expenseSubmitBtn" type="submit">Simpan Pengeluaran</button><button class="btn hidden" id="expenseCancelEditBtn" type="button" onclick="resetExpenseForm()">Batal Edit</button></div>
   </form>
 </div>
 <div class="card" style="margin-top:14px">
-  <div class="toolbar"><h3>Riwayat Pengeluaran</h3><strong id="expenseTotal" style="color:var(--gold)">Rp0</strong></div><div class="formgrid no-print" style="margin:10px 0 14px;grid-template-columns:minmax(180px,1fr) minmax(220px,2fr);align-items:end"><div class="field"><label for="expenseMonthFilter">Pilih Bulan Riwayat</label><input id="expenseMonthFilter" type="month" onchange="render()"></div><div class="field"><label for="qExpenseHistory">Cari Riwayat Pengeluaran</label><input id="qExpenseHistory" type="search" placeholder="Cari ID, tanggal, kategori, keterangan, atau nominal..." oninput="render()"></div></div>
-  <div class="tablewrap"><table><thead><tr><th>ID Pengeluaran</th><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th><th class="no-print">Aksi</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+  <div class="toolbar"><h3>Riwayat Pengeluaran</h3><strong id="expenseTotal" style="color:var(--gold)">Rp0</strong></div><div class="formgrid no-print" style="margin:10px 0 14px;grid-template-columns:minmax(180px,1fr) minmax(220px,2fr);align-items:end"><div class="field"><label for="expenseMonthFilter">Pilih Bulan Riwayat</label><input id="expenseMonthFilter" type="month" onchange="window.expensePage=1;render()"></div><div class="field"><label for="qExpenseHistory">Cari Riwayat Pengeluaran</label><input id="qExpenseHistory" type="search" placeholder="Cari ID, tanggal, kategori, keterangan, atau nominal..." oninput="window.expensePage=1;render()"></div></div>
+  <div class="tablewrap"><table><thead><tr><th>No.</th><th>Tanggal</th><th>Kategori</th><th>Kendaraan Terkait</th><th>Keterangan</th><th>Nominal</th><th class="no-print">Aksi</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+  <div id="expensePagination" class="expense-pagination no-print"></div>
 </div>
 </section>
 <section id="mitra" class="hidden">
@@ -3314,7 +3432,51 @@ $('payForm').onsubmit=e=>{
 };
 $('pDate').value=new Date().toISOString().slice(0,10);
 $('eDate').value=new Date().toISOString().slice(0,10);
-$('expenseForm').onsubmit=e=>{e.preventDefault();let amount=rupiahInput($('eAmount').value);if(amount<=0)return;db.expenses=db.expenses||[];db.expenses.push({id:nextId(db.expenses,'EXP-'),date:$('eDate').value,category:$('eCategory').value,amount,note:$('eNote').value.trim(),carId:$('eCar').value,created:new Date().toISOString()});$('expenseForm').reset();$('eDate').value=new Date().toISOString().slice(0,10);save();alert('Pengeluaran berhasil dicatat.')};
+function resetExpenseForm(){
+  $('expenseForm').reset();
+  $('eEditId').value='';
+  $('eDate').value=new Date().toISOString().slice(0,10);
+  $('expenseSubmitBtn').textContent='Simpan Pengeluaran';
+  $('expenseCancelEditBtn').classList.add('hidden');
+  $('eCar').disabled=false;
+  $('expenseForm').querySelector('h3')?.replaceChildren('Tambah Pengeluaran');
+}
+function editExpense(id){
+  const item=(db.expenses||[]).find(x=>String(x.id)===String(id));
+  if(!item){alert('Data pengeluaran tidak ditemukan.');return}
+  $('eEditId').value=item.id;
+  $('eDate').value=item.date||'';
+  $('eCategory').value=item.category||'';
+  $('eAmount').value=Number(item.amount||0);
+  $('eCar').value=item.carId||'';
+  $('eNote').value=item.note||'';
+  const category=String(item.category||'').trim().toLowerCase();
+  $('eCar').disabled=['operasional','lain-lain','lain2','lainnya'].includes(category);
+  if($('eCar').disabled)$('eCar').value='';
+  $('expenseSubmitBtn').textContent='Simpan Perubahan';
+  $('expenseCancelEditBtn').classList.remove('hidden');
+  $('expenseForm').querySelector('h3')?.replaceChildren('Edit Pengeluaran '+item.id);
+  document.querySelector('[data-tab="pengeluaran"]')?.click();
+  $('expenseForm').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('expenseForm').onsubmit=e=>{
+  e.preventDefault();
+  const amount=rupiahInput($('eAmount').value);
+  if(amount<=0)return;
+  db.expenses=db.expenses||[];
+  const editId=$('eEditId').value;
+  const data={date:$('eDate').value,category:$('eCategory').value,amount,note:$('eNote').value.trim(),carId:$('eCar').disabled?'':$('eCar').value};
+  if(editId){
+    const index=db.expenses.findIndex(x=>String(x.id)===String(editId));
+    if(index<0){alert('Data pengeluaran tidak ditemukan.');return}
+    db.expenses[index]={...db.expenses[index],...data};
+  }else{
+    db.expenses.push({id:nextId(db.expenses,'EXP-'),...data,created:new Date().toISOString()});
+  }
+  resetExpenseForm();
+  save();
+  alert(editId?'Perubahan pengeluaran berhasil disimpan.':'Pengeluaran berhasil dicatat.');
+};
 
 function selectPaymentForEdit(box){
   if(!box.checked){
@@ -4116,6 +4278,11 @@ if(!window.__fleetDispatchClock){
 
 function changeCustPage(delta){window.custPage=Math.max(1,Number(window.custPage||1)+Number(delta||0));render();}
 
+function changeExpensePage(page){
+  window.expensePage=Math.max(1,Number(page)||1);
+  render();
+}
+
 function openBookingCustomerPopup(){
   const popup=document.getElementById('bookingCustomerPopup');
   if(!popup)return;
@@ -4370,21 +4537,40 @@ if(expenseMonthEl&&!expenseMonthEl.value){
 }
 const selectedExpenseMonth=String(expenseMonthEl?.value||'');
 const expenseQuery=String($('qExpenseHistory')?.value||'').trim().toLowerCase();
+const expenseVehicleLabel=x=>{
+  const vehicle=(db.cars||[]).find(a=>String(a.id)===String(x.carId||''));
+  return vehicle?[vehicle.jenis,vehicle.plat].filter(Boolean).join(' ')||'-':'-';
+};
 const filteredExpenses=db.expenses.filter(x=>
   (!selectedExpenseMonth||String(x.date||'').slice(0,7)===selectedExpenseMonth) &&
-  [x.id,x.date,x.category,x.note,x.amount,money(x.amount)].join(' ').toLowerCase().includes(expenseQuery)
+  [x.id,x.date,x.category,x.note,x.amount,money(x.amount),expenseVehicleLabel(x)].join(' ').toLowerCase().includes(expenseQuery)
 );
 $('expenseTotal').textContent=money(filteredExpenses.reduce((sum,x)=>sum+(Number(x.amount)||0),0));
-$('expenseRows').innerHTML=filteredExpenses.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.note)}</td><td>${money(x.amount)}</td><td class="no-print">${currentUser?.role==='admin'?`<button class="btn small danger" onclick="delExpense('${x.id}')">Hapus</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Tidak ada pengeluaran pada bulan dan pencarian tersebut.</td></tr>';
+const sortedExpenses=filteredExpenses.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.id||'').localeCompare(String(a.id||'')));
+const expensePageSize=10;
+const expensePageCount=Math.max(1,Math.ceil(sortedExpenses.length/expensePageSize));
+window.expensePage=Math.min(Math.max(1,Number(window.expensePage)||1),expensePageCount);
+const expenseStart=(window.expensePage-1)*expensePageSize;
+$('expenseRows').innerHTML=sortedExpenses.slice(expenseStart,expenseStart+expensePageSize).map((x,i)=>`<tr><td>${expenseStart+i+1}</td><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(expenseVehicleLabel(x))}</td><td>${esc(x.note)}</td><td>${money(x.amount)}</td><td class="no-print"><div class="actions"><button class="btn small" onclick="editExpense('${x.id}')">Edit</button>${currentUser?.role==='admin'?`<button class="btn small danger" onclick="delExpense('${x.id}')">Hapus</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Tidak ada pengeluaran pada bulan dan pencarian tersebut.</td></tr>';
+const expensePager=$('expensePagination');
+if(expensePager){
+  expensePager.innerHTML=sortedExpenses.length>expensePageSize?`<button type="button" class="btn small" ${window.expensePage<=1?'disabled':''} onclick="changeExpensePage(${window.expensePage-1})">‹ Sebelumnya</button><span>Halaman ${window.expensePage} dari ${expensePageCount} · ${sortedExpenses.length} pengeluaran</span><button type="button" class="btn small" ${window.expensePage>=expensePageCount?'disabled':''} onclick="changeExpensePage(${window.expensePage+1})">Berikutnya ›</button>`:`<span>${sortedExpenses.length} pengeluaran</span>`;
+}
 const ownExpenseCars=db.cars.filter(a=>String(a.ownership||'sendiri').toLowerCase()!=='mitra');
-const partnerExpenseCars=db.cars.filter(a=>String(a.ownership||'sendiri').toLowerCase()==='mitra');
 const expenseCarOption=a=>`<option value="${esc(a.id)}">${esc(a.merk||'')} ${esc(a.jenis||'')} (${esc(a.plat||'-')})</option>`;
 const ownExpenseOptions=ownExpenseCars.map(expenseCarOption).join('');
-const partnerExpenseOptions=partnerExpenseCars.map(a=>{
- const partner=db.partners.find(m=>String(m.id)===String(a.partnerId))||{};
- return `<option value="${esc(a.id)}">${esc(a.merk||'')} ${esc(a.jenis||'')} (${esc(a.plat||'-')})${partner.name?' — '+esc(partner.name):''}</option>`;
-}).join('');
-$('eCar').innerHTML=(ownExpenseOptions?`<optgroup label="Armada Milik Sendiri">${ownExpenseOptions}</optgroup>`:'')+(partnerExpenseOptions?`<optgroup label="Armada Milik Mitra">${partnerExpenseOptions}</optgroup>`:'');
+$('eCar').innerHTML='<option value="">Biaya umum usaha</option>'+ownExpenseOptions;
+const syncExpenseVehicleField=()=>{
+ const category=String($('eCategory').value||'').trim().toLowerCase();
+ const disableVehicle=['lain-lain','lain2','lainnya'].includes(category);
+ if(disableVehicle)$('eCar').value='';
+ $('eCar').disabled=disableVehicle;
+ $('eCar').title=disableVehicle?'Tidak diperlukan untuk kategori ini':'Pilih kendaraan pribadi jika pengeluaran terkait kendaraan';
+ const vehicleField=$('eCar').closest('.field');
+ if(vehicleField)vehicleField.classList.toggle('expense-vehicle-disabled',disableVehicle);
+};
+$('eCategory').onchange=syncExpenseVehicleField;
+syncExpenseVehicleField();
 $('aPartner').innerHTML='<option value="">Pilih mitra (jika milik mitra)</option>'+db.partners.map(m=>`<option value="${m.id}">${esc(m.name)} (${m.id})</option>`).join('');
 renderPartnerRows();renderPartnerBookings();
 renderPartnerPaymentSection();
