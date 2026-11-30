@@ -1702,6 +1702,189 @@ main{padding-left:178px!important;padding-right:14px!important}
   #pengeluaran .card:has(#expenseRows) th,
   #pengeluaran .card:has(#expenseRows) td{padding:5px 6px}
 }
+
+
+/* Booking Sewa: formulir selalu tampil, bukan dropdown, dan ringkas */
+#booking #bookingFormContainer{
+  display:block!important;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin-top:8px;
+}
+#booking #bookingForm .formgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(25ch,100%),25ch));
+  gap:8px 10px;
+  align-items:start;
+}
+#booking #bookingForm .field{
+  width:25ch;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+}
+#booking #bookingForm label{
+  display:block;
+  font-size:10px;
+  line-height:1.25;
+  margin-bottom:3px;
+}
+#booking #bookingForm input,
+#booking #bookingForm select{
+  width:100%;
+  min-width:0;
+  height:34px;
+  box-sizing:border-box;
+  padding:7px 9px;
+  font-size:11px;
+}
+#booking #bookingUnits{
+  grid-template-columns:repeat(auto-fit,minmax(min(25ch,100%),1fr));
+  gap:8px;
+  margin-top:10px!important;
+}
+#booking #bookingUnits > .card{
+  min-width:0;
+  padding:10px!important;
+  margin:0!important;
+}
+#booking #bookingUnits h3,
+#booking #bookingUnits h4{
+  font-size:12px;
+  margin:0 0 7px;
+}
+#booking #bookingUnits .formgrid{
+  grid-template-columns:repeat(auto-fit,minmax(min(25ch,100%),25ch));
+  gap:7px 9px;
+}
+#booking #bookingUnits .field{
+  width:25ch;
+  max-width:100%;
+}
+#booking #bookingUnits label{
+  font-size:10px;
+}
+#booking #bookingUnits input,
+#booking #bookingUnits select{
+  height:33px;
+  padding:6px 8px;
+  font-size:11px;
+}
+#booking #bookingFormContainer > .card{
+  padding:10px!important;
+  margin-top:9px!important;
+  font-size:11px;
+}
+#booking #bookingFormContainer .row{
+  gap:7px;
+  margin-top:9px!important;
+  flex-wrap:wrap;
+}
+#booking #bookingFormContainer .row button{
+  min-height:31px;
+  padding:6px 12px;
+  font-size:11px;
+}
+#booking #bookHint{
+  font-size:10px;
+}
+#booking > h2{
+  font-size:16px;
+  margin:0 0 7px;
+  cursor:default!important;
+}
+@media(max-width:600px){
+  #booking #bookingFormContainer{padding:9px}
+  #booking #bookingForm .formgrid,
+  #booking #bookingUnits,
+  #booking #bookingUnits .formgrid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #booking #bookingForm .field,
+  #booking #bookingUnits .field{width:100%}
+  #booking #bookingFormContainer .row button{flex:1}
+}
+
+
+/* Popup floating Daftar Booking per ID Pelanggan */
+#bookingCustomerPopup{
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:rgba(3,8,18,.78);
+  box-sizing:border-box;
+}
+#bookingCustomerPopup.hidden{display:none!important}
+#bookingCustomerPopup .booking-customer-popup-panel{
+  width:min(1180px,97vw);
+  max-height:92vh;
+  overflow:auto;
+  background:var(--panel,#131f32);
+  border:1px solid var(--line,#30425d);
+  border-radius:13px;
+  padding:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+#bookingCustomerPopup .booking-customer-popup-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:9px;
+  color:var(--gold);
+  font-size:13px;
+}
+#bookingCustomerPopup .booking-customer-popup-header .btn{
+  min-width:30px;
+  padding:4px 9px;
+  font-size:16px;
+}
+#bookingCustomerPopup > .booking-customer-popup-panel > .card{
+  margin:0!important;
+  padding:8px!important;
+  border:0;
+  box-shadow:none;
+}
+#bookingCustomerPopup .toolbar{
+  gap:8px;
+  flex-wrap:wrap;
+}
+#bookingCustomerPopup .toolbar h3{font-size:12px}
+#bookingCustomerPopup .toolbar .field{min-width:90px}
+#bookingCustomerPopup .toolbar label{font-size:10px}
+#bookingCustomerPopup .toolbar select,
+#bookingCustomerPopup .toolbar button,
+#bookingCustomerPopup #qBook{
+  height:32px;
+  font-size:10px;
+  padding:5px 8px;
+}
+#bookingCustomerPopup #qBook{max-width:100%!important;width:100%;margin-top:8px}
+#bookingCustomerPopup .tablewrap{
+  max-height:62vh;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+#bookingCustomerPopup table{font-size:10px;min-width:920px}
+#bookingCustomerPopup th,#bookingCustomerPopup td{padding:5px 6px;line-height:1.3}
+@media(max-width:650px){
+  #bookingCustomerPopup{padding:5px}
+  #bookingCustomerPopup .booking-customer-popup-panel{
+    width:100%;
+    max-height:96vh;
+    padding:8px;
+  }
+  #bookingCustomerPopup .toolbar .actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #bookingCustomerPopup .toolbar .actions .field{min-width:0}
+  #bookingCustomerPopup .toolbar .actions button{width:100%;white-space:normal}
+  #bookingCustomerPopup .tablewrap{max-height:65vh}
+}
 </style></head>
 <body class="auth-required">
 <div id="authScreen" style="position:fixed;inset:0;z-index:1000;background:#0b1220;display:flex;align-items:center;justify-content:center;padding:18px">
@@ -1832,7 +2015,7 @@ main{padding-left:178px!important;padding-right:14px!important}
 </div>
 </section>
 <section id="booking" class="hidden">
-<h2 id="bookingFormToggle" role="button" tabindex="0" aria-expanded="false" onclick="toggleBookingFormContainer()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBookingFormContainer()}" style="cursor:pointer" title="Klik untuk menampilkan atau menyembunyikan formulir">Booking Sewa <span id="bookingFormChevron" style="font-size:12px;color:var(--gold)">＋</span></h2><div class="card no-print hidden" id="bookingFormContainer"><form id="bookForm"><input type="hidden" id="bookEdit"><div class="formgrid">
+<h2 id="bookingFormToggle">Booking Sewa</h2><div class="card no-print" id="bookingFormContainer"><form id="bookForm"><input type="hidden" id="bookEdit"><div class="formgrid">
 <div class="field"><label>Pelanggan</label><select id="bCust" required></select></div><div class="field"><label>Jumlah Unit Sewa</label><select id="bUnitCount"><option value="1">1 Unit</option><option value="2">2 Unit</option><option value="3">3 Unit</option><option value="4">4 Unit</option><option value="5">5 Unit</option><option value="6">6 Unit</option><option value="7">7 Unit</option><option value="8">8 Unit</option><option value="9">9 Unit</option><option value="10">10 Unit</option></select></div><div class="field"><label>Tanggal Awal Sewa</label><input type="date" id="bStart" required></div><div class="field"><label>Tanggal Akhir Sewa</label><input type="date" id="bEnd" required></div><div class="field"><label>Lama Sewa</label><input id="bDays" readonly placeholder="Otomatis"></div>
 </div><div id="bookingUnits" class="formgrid" style="margin-top:14px"></div>
 <div class="card" style="margin-top:12px;padding:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>Subtotal Harian Seluruh Unit</b><b id="bDailySubtotal">Rp0</b></div><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px"><b>Total Keseluruhan</b><b id="bGrandTotal">Rp0</b></div></div><div class="row" style="margin-top:12px"><button class="btn primary" type="submit" id="bookSubmitBtn">Simpan Booking</button><button class="btn" type="button" onclick="resetBookingForm()">Batal Edit</button><span class="muted" id="bookHint">Tanggal awal dan akhir dihitung sebagai hari sewa.</span></div></form></div>
@@ -1847,11 +2030,24 @@ main{padding-left:178px!important;padding-right:14px!important}
 <div class="stat"><small>Total Belum Lunas</small><strong id="bookingPageOutstanding">Rp0</strong></div>
 <div class="stat"><small>Total Lunas</small><strong id="bookingPagePaid">Rp0</strong></div>
 </div>
+
+<div class="no-print" style="margin:8px 0 12px">
+  <button type="button" class="btn primary" onclick="openBookingCustomerPopup()">Daftar Booking per ID Pelanggan</button>
+</div>
+<div id="bookingCustomerPopup" class="booking-customer-popup hidden" onclick="if(event.target===this)closeBookingCustomerPopup()">
+  <div class="booking-customer-popup-panel">
+    <div class="booking-customer-popup-header">
+      <strong>Daftar Booking per ID Pelanggan</strong>
+      <button type="button" class="btn small" onclick="closeBookingCustomerPopup()" aria-label="Tutup" title="Tutup">×</button>
+    </div>
 <div class="card">
 <div class="toolbar"><div><h3>Daftar Booking per ID Pelanggan</h3><div class="muted" style="font-size:12px">Informasi dan daftar booking mengikuti bulan dan tahun yang dipilih.</div></div><div class="actions no-print"><div class="field"><label for="bookingMonthFilter">Bulan</label><select id="bookingMonthFilter" onchange="render()"><option value="">Semua Bulan</option><option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select></div><div class="field"><label for="bookingYearFilter">Tahun</label><select id="bookingYearFilter" onchange="render()"><option value="">Semua Tahun</option></select></div><button id="paidBookingFilterBtn" class="btn" type="button" onclick="setBookingStatusFilter('paid')">Lunas</button><button id="unpaidBookingFilterBtn" class="btn" type="button" onclick="setBookingStatusFilter('unpaid')">Belum Lunas</button><button class="btn primary" type="button" onclick="printSelectedInvoices()">Cetak Invoice Terpilih</button><button class="btn" type="button" onclick="document.getElementById('qBook').value='';document.getElementById('bookingMonthFilter').value='';document.getElementById('bookingYearFilter').value='';bookingStatusFilter='all';render()">Tampilkan Semua</button></div><input id="qBook" placeholder="Cari nama pelanggan, ID pelanggan, ID booking, atau status lunas / belum" style="max-width:290px"></div>
 <div class="tablewrap"><table><thead><tr><th class="no-print">Pilih</th><th>Pelanggan</th><th>Armada</th><th>Awal</th><th>Akhir</th><th>Hari</th><th>Harga/Hari</th><th>Driver</th><th>Tujuan</th><th>Biaya Driver &amp; Perjalanan</th><th>Biaya Lain-lain</th><th>Keterangan Biaya Lain-lain</th><th>Total</th><th>Status</th><th class="no-print">Aksi</th></tr></thead><tbody id="bookRows"></tbody></table></div>
 <div class="toolbar" style="margin-top:12px"><strong id="bookingPageFoot" class="muted">0 booking ditampilkan</strong><button class="btn no-print" type="button" onclick="window.print()">Cetak Daftar Booking</button></div>
 </div>
+  </div>
+</div>
+
 </section>
 
 <section id="driver" class="hidden">
@@ -2263,13 +2459,13 @@ main{padding-left:178px!important;padding-right:14px!important}
 <section id="changelog" class="hidden">
   <div class="toolbar" style="align-items:center;gap:12px;flex-wrap:wrap">
     <div><h2 style="margin:0">Riwayat Perubahan Aplikasi</h2><p class="muted" style="margin:6px 0 0">Catatan pembaruan fitur, perbaikan, dan perubahan Alfa Prima Rent Car.</p></div>
-    <span class="badge">Versi saat ini: 1.0.6</span>
+    <span class="badge">Versi saat ini: 1.0.7</span>
   </div>
   <div class="card no-print" style="margin:14px 0">
     <div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end">
       <div class="field"><label for="changelogVersionFilter">Filter versi</label>
         <select id="changelogVersionFilter" onchange="renderChangelog()">
-          <option value="">Semua versi</option><option>1.0.5</option><option>1.0.4</option><option>1.0.3</option><option>1.0.2</option><option>1.0.1</option>
+          <option value="">Semua versi</option><option>1.0.7</option><option>1.0.6</option><option>1.0.5</option><option>1.0.4</option><option>1.0.3</option><option>1.0.2</option><option>1.0.1</option>
         </select>
       </div>
       <div class="field"><label for="changelogSearch">Cari perubahan</label><input id="changelogSearch" type="search" placeholder="Cari fitur atau perbaikan..." oninput="renderChangelog()"></div>
@@ -2397,6 +2593,7 @@ function toggleDashboardIncomeDetails(){
 }
 
 const APP_CHANGELOG = [
+ {version:'1.0.7',date:'2026-11-30',title:'Pembaruan Form Booking Sewa & Popup Daftar Booking',items:['Formulir Booking Sewa selalu tampil langsung dengan tata letak lebih ringkas dan responsif.','Daftar Booking per ID Pelanggan pada halaman Seluruh Daftar Booking kini dibuka melalui popup modal floating.']},
  {version:'1.0.6',date:'2026-11-25',title:'Pembaruan Antarmuka & Manajemen Armada/Pelanggan',items:['Tampilan form dan tabel data pelanggan ringkas dengan pagination 10 data per halaman.','Tampilan form armada ringkas, pemisahan armada pribadi & mitra via popup modal cepat.','Penyempurnaan form pembayaran dan filter periode bulan pada riwayat pembayaran.','Penyempurnaan tata letak form dan tabel riwayat pengeluaran yang lebih responsif.']},
  {version:'1.0.5',date:'2026-11-16',title:'Riwayat Pengeluaran Bulanan',items:['Riwayat pengeluaran otomatis menampilkan bulan berjalan.','Filter bulan dan tahun untuk melihat periode lain.','Total pengeluaran mengikuti bulan dan pencarian yang dipilih.']},
  {version:'1.0.4',date:'2026-11-16',title:'Perbaikan Timeline Armada dan Edit Booking',items:['Tombol tambah booking pada timeline menggunakan ikon plus.','Batang jadwal timeline diarahkan untuk membuka formulir edit booking.','Perbaikan navigasi agar formulir edit booking terbuka langsung.']},
@@ -3918,6 +4115,20 @@ if(!window.__fleetDispatchClock){
 }
 
 function changeCustPage(delta){window.custPage=Math.max(1,Number(window.custPage||1)+Number(delta||0));render();}
+
+function openBookingCustomerPopup(){
+  const popup=document.getElementById('bookingCustomerPopup');
+  if(!popup)return;
+  popup.classList.remove('hidden');
+  document.body.classList.add('booking-popup-open');
+  render();
+}
+function closeBookingCustomerPopup(){
+  const popup=document.getElementById('bookingCustomerPopup');
+  if(popup)popup.classList.add('hidden');
+  document.body.classList.remove('booking-popup-open');
+}
+
 function render(){if($('aPartner'))$('aPartner').innerHTML='<option value="">Pilih mitra (jika milik mitra)</option>'+db.partners.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');let q=($('qCust')?.value||'').toLowerCase();let filteredCustomers=db.customers.filter(x=>(x.id+x.nama+x.wa).toLowerCase().includes(q));const custPageSize=10;const custPageCount=Math.max(1,Math.ceil(filteredCustomers.length/custPageSize));window.custPage=Math.min(Math.max(1,Number(window.custPage||1)),custPageCount);const custStart=(window.custPage-1)*custPageSize;const visibleCustomers=filteredCustomers.slice(custStart,custStart+custPageSize);$('custRows').innerHTML=visibleCustomers.map((x,index)=>`<tr><td style="text-align:center;color:var(--muted)">${custStart+index+1}</td><td>${esc(x.id)}</td><td>${esc(x.nama)}</td><td>${esc(x.alamat)}</td><td>${esc(x.wa)}</td><td>${esc(x.nik)}</td><td>${esc(x.sim)}</td><td><span class="badge ${x.status==='Aktif'?'ok':x.status==='Blacklist'?'bad':'warn'}">${esc(x.status)}</span></td><td class="no-print"><div class="actions"><button class="btn small" onclick="editCust('${x.id}')">Edit</button>${currentUser?.role==='admin'?`<button class="btn small danger" onclick="delCust('${x.id}')">Hapus</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="9" class="muted">Belum ada data pelanggan.</td></tr>';const pager=$('custPagination');if(pager)pager.innerHTML=`<span>Menampilkan ${filteredCustomers.length?custStart+1:0}–${Math.min(custStart+custPageSize,filteredCustomers.length)} dari ${filteredCustomers.length} pelanggan</span><button class="btn small" onclick="changeCustPage(-1)" ${window.custPage<=1?'disabled':''}>Sebelumnya</button><strong>Halaman ${window.custPage} / ${custPageCount}</strong><button class="btn small" onclick="changeCustPage(1)" ${window.custPage>=custPageCount?'disabled':''}>Berikutnya</button>`;
 let qc=($('qCar')?.value||'').trim().toLowerCase();let filteredCars=db.cars.filter(x=>{let owner=(x.ownership||'sendiri')==='mitra'?'mitra':'pribadi';let partner=db.partners.find(m=>m.id===x.partnerId);let keywords=[x.id,x.merk,x.jenis,x.vehicleClass,x.plat,x.trans,x.status,owner,(owner==='mitra'?'milik mitra':'milik pribadi'),partner?.name,partner?.nama,x.partnerId,x.partnerRate].filter(v=>v!==undefined&&v!==null).join(' ').toLowerCase();return !qc||keywords.includes(qc)});let carRow=x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.merk)}</td><td>${esc(x.jenis)}<br><small>${esc(x.vehicleClass||'-')}</small></td><td>${esc(x.plat)}</td><td>${esc(x.trans)}</td><td><span class="badge">${esc(x.status)}</span></td><td>${(x.ownership||'sendiri')==='mitra'?money(Number(x.partnerRate||0)):'-'}</td><td class="no-print"><div class="actions"><button class="btn small" onclick="editCar('${x.id}')">Edit</button>${currentUser?.role==='admin'?`<button class="btn small danger" onclick="delCar('${x.id}')">Hapus</button>`:''}</div></td></tr>`;const privateCars=filteredCars.filter(x=>(x.ownership||'sendiri')!=='mitra');const partnerCars=filteredCars.filter(x=>(x.ownership||'sendiri')==='mitra');if($('carRowsPrivate'))$('carRowsPrivate').innerHTML=privateCars.map(carRow).join('')||'<tr><td colspan="8" class="muted">Belum ada armada pribadi.</td></tr>';if($('carRowsPartner'))$('carRowsPartner').innerHTML=partnerCars.map(carRow).join('')||'<tr><td colspan="8" class="muted">Belum ada armada mitra.</td></tr>';if($('carRows'))$('carRows').innerHTML=(filteredCars.length?['sendiri','mitra'].map(type=>{let group=filteredCars.filter(x=>(x.ownership||'sendiri')===type);return group.length?`<tr><td colspan="8" style="background:#263750;color:var(--gold);font-weight:bold">${type==='sendiri'?'ARMADA MILIK PRIBADI':'ARMADA MILIK MITRA'}</td></tr>`+group.map(carRow).join(''):''}).join(''):'<tr><td colspan="8" class="muted">Belum ada data armada.</td></tr>');
 
