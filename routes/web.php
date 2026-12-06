@@ -68,3 +68,4 @@ Route::post('/api/clear-all', [RentalController::class, 'clearAll']);
 // cPanel Deployment & Database Maintenance (No Terminal Needed)
 Route::get('/deploy', [DeployController::class, 'index'])->name('deploy.index');
 Route::get('/deploy/{action}', [DeployController::class, 'runCommand'])->name('deploy.run');
+    

@@ -2175,7 +2175,7 @@ main{padding-left:178px!important;padding-right:14px!important}
 <div class="field"><label>No. SIM</label><input id="dLicense"></div>
 <div class="field"><label>Status</label><select id="dStatus"><option>Aktif</option><option>Nonaktif</option></select></div>
 </div><div class="row" style="margin-top:12px"><button class="btn primary" type="submit">Simpan Driver</button><button class="btn" type="button" onclick="resetDriver()">Batal</button></div></form></div>
-<div class="card" style="margin-top:14px"><h3>Daftar Driver</h3><div class="tablewrap"><table><thead><tr><th>ID Driver</th><th>Nama</th><th>WhatsApp</th><th>Alamat</th><th>No. SIM</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="driverRows"></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><div style="display:flex;align-items:center;gap:9px"><h3 style="margin:0">Daftar Driver</h3><span id="driverTotalCount" class="badge">0 driver</span></div><div class="tablewrap"><table><thead><tr><th>ID Driver</th><th>Nama</th><th>WhatsApp</th><th>Alamat</th><th>No. SIM</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="driverRows"></tbody></table></div></div>
 </section>
 <section id="pembayaran" class="hidden">
 <h2>Pencatatan Pembayaran</h2><div class="card no-print"><form id="payForm"><div class="formgrid">
@@ -2888,6 +2888,8 @@ function renderPrivateFleetRows(){
     <td>${esc(c.trans||'-')}</td><td><span class="badge">${esc(c.status||'-')}</span></td>
     <td class="no-print"><button type="button" class="btn small" onclick="closePrivateFleetModal();editCar('${String(c.id).replace(/'/g,"\\'")}')">Edit</button></td>
   </tr>`).join('')||'<tr><td colspan="8" class="muted">Tidak ada armada pribadi yang sesuai pencarian.</td></tr>';
+  const totalPrivate=(db.cars||[]).filter(c=>(c.ownership||'sendiri')!=='mitra').length;
+  if($('privateFleetTotal'))$('privateFleetTotal').textContent=totalPrivate+' unit';
   $('privateFleetCount').textContent=`Menampilkan ${rows.length} armada pribadi`;
 }
 
@@ -2916,6 +2918,8 @@ function renderPartnerFleetRows(){
     <td>${money(Number(c.partnerRate||0))}</td>
     <td class="no-print"><button type="button" class="btn small" onclick="closePartnerFleetModal();editCar('${String(c.id).replace(/'/g,"\\'")}')">Edit</button></td>
   </tr>`).join('')||'<tr><td colspan="9" class="muted">Tidak ada armada mitra.</td></tr>';
+  const totalPartner=(db.cars||[]).filter(c=>(c.ownership||'sendiri')==='mitra').length;
+  if($('partnerFleetTotal'))$('partnerFleetTotal').textContent=totalPartner+' unit';
   $('partnerFleetCount').textContent=rows.length+' armada mitra';
 }
 
@@ -3804,7 +3808,7 @@ $('partnerPayForm').onsubmit=e=>{e.preventDefault();let m=db.partners.find(x=>St
 $('mpPartner').onchange=()=>renderPartnerPaymentSection();
 $('journalForm').onsubmit=e=>{e.preventDefault();let amount=rupiahInput($('jAmount').value);if(amount<=0||$('jDebit').value===$('jCredit').value){alert('Nominal harus positif dan akun debit/kredit harus berbeda.');return}db.journals.push({id:nextId(db.journals,'JRN-'),date:$('jDate').value,note:$('jNote').value,debitAccount:$('jDebit').value,creditAccount:$('jCredit').value,amount,source:'Manual',reference:''});$('journalForm').reset();$('jDate').value=new Date().toISOString().slice(0,10);save()};
 function partnerUnitsForBooking(b,partnerId){
- return bookingUnitsOf(b).map(u=>{const a=car(u.carId)||{};const ownership=u.ownership||a.ownership||'sendiri';const pid=u.partnerId||a.partnerId||'';const daily=Number(u.partnerRate??a.partnerRate??b.partnerRate??0);return {u,a,pid,ownership,daily,cost:daily*Number(b.days||0)}}).filter(x=>x.ownership==='mitra'&&String(x.pid)===String(partnerId));
+ return bookingUnitsOf(b).map(u=>{const a=car(u.carId)||{};const ownership=u.ownership||a.ownership||'sendiri';const pid=u.partnerId||a.partnerId||'';const daily=(Number(a.partnerRate||0)>0?Number(a.partnerRate):Number(u.partnerRate??b.partnerRate??0));return {u,a,pid,ownership,daily,cost:daily*Number(b.days||0)}}).filter(x=>x.ownership==='mitra'&&String(x.pid)===String(partnerId));
 }
 function partnerBillForBooking(b,partnerId){return partnerUnitsForBooking(b,partnerId).reduce((sum,x)=>sum+x.cost,0)}
 function payPartnerGroup(partnerId){
@@ -3959,7 +3963,7 @@ function renderPartnerBookings(){
    const remaining=Math.max(0,bill-paid);
    if(remaining<=0)return; // hanya booking yang masih memiliki sisa tagihan
    partnerUnits.forEach(({u,a})=>{
-    const daily=Number(u.partnerRate??a.partnerRate??b.partnerRate??0);
+    const daily=(Number(a.partnerRate||0)>0?Number(a.partnerRate):Number(u.partnerRate??b.partnerRate??0));
     const cost=daily*Number(b.days||0);
     group.push({b,u,a,daily,cost,remainingBooking:remaining});
    });
@@ -3999,7 +4003,7 @@ function renderPartnerProfit(){
    if(!month)return;
    const partner=(db.partners||[]).find(m=>String(m.id)===String(partnerId));
    const dailyRent=Number(u.rate??b.rate??0);
-   const dailyShare=Number(u.partnerRate??a.partnerRate??b.partnerRate??0);
+   const dailyShare=(Number(a.partnerRate||0)>0?Number(a.partnerRate):Number(u.partnerRate??b.partnerRate??0));
    const revenue=dailyRent*bookingDays;
    const share=dailyShare*bookingDays;
    detail.push({month,start,partner:partner?.name||partner?.nama||partnerId,bookingId:b.id,customer:cust(b.customerId)?.nama||b.customerId||'-',vehicle:(a.jenis||u.carId||'-')+' ('+(a.plat||'-')+')',revenue,share,profit:revenue-share});
@@ -4444,6 +4448,7 @@ $('bookRows').innerHTML=customerGroups.map(cid=>{
   return heading+rows+subtotalRow;
 }).join('')||'<tr><td colspan="15" class="muted">Belum ada booking.</td></tr>';
 const selectedCustomer=$('pCustomer')?.value||'';const unpaidCustomerIds=[...new Set(db.bookings.filter(b=>Math.max(0,Number(b.total||0)-paid(b.id))>0).map(b=>String(b.customerId||'')))];if(editingPaymentId){const editingRecord=db.payments.find(p=>p.id===editingPaymentId);const editingBooking=editingRecord&&book(editingRecord.bookingId);if(editingBooking){const editingCid=String(editingBooking.customerId||editingRecord.customerId||'');if(editingCid&&!unpaidCustomerIds.includes(editingCid))unpaidCustomerIds.push(editingCid);}}unpaidCustomerIds.sort((a,b)=>(cust(a)?.nama||'').localeCompare(cust(b)?.nama||''));$('pCustomer').innerHTML='<option value="">Pilih pelanggan yang belum lunas</option>'+unpaidCustomerIds.map(cid=>`<option value="${esc(cid)}">${esc(cust(cid)?.nama||cid)}</option>`).join('');if(unpaidCustomerIds.includes(selectedCustomer))$('pCustomer').value=selectedCustomer;
+if($('driverTotalCount'))$('driverTotalCount').textContent=(db.drivers||[]).length+' driver';
 $('driverRows').innerHTML=db.drivers.map(d=>`<tr><td>${esc(d.id)}</td><td>${esc(d.name)}</td><td>${esc(d.wa||'')}</td><td>${esc(d.address||'')}</td><td>${esc(d.license||'')}</td><td>${esc(d.status||'Aktif')}</td><td><button class="btn small" onclick="editDriver('${d.id}')">Edit</button>${currentUser?.role==='admin'?`<button class="btn small danger" onclick="deleteDriver('${d.id}')">Hapus</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7">Belum ada driver.</td></tr>';
 renderDriverBills();
 const paymentQuery=String($('qPaymentHistory')?.value||'').trim().toLowerCase();
@@ -4576,7 +4581,7 @@ renderPartnerRows();renderPartnerBookings();
 renderPartnerPaymentSection();
 $('journalRows').innerHTML=db.journals.map(j=>`<tr><td>${esc(j.id)}</td><td>${esc(j.date)}</td><td>${esc(j.note)}</td><td>${esc(j.debitAccount)}</td><td>${esc(j.creditAccount)}</td><td>${money(j.amount)}</td></tr>`).join('')||'<tr><td colspan="6">Belum ada jurnal manual.</td></tr>';
 let jDebit=db.journals.reduce((s,j)=>s+Number(j.amount||0),0);$('jDebitTotal').textContent=money(jDebit);$('jCreditTotal').textContent=money(jDebit);
-let ledger=[];db.payments.forEach(p=>{let b=book(p.bookingId),a=b?car(b.carId):null,amount=Number(p.amount||0);ledger.push({date:String(p.date||'').slice(0,10),account:'1101 Kas/Bank',note:'Penerimaan pelanggan '+p.bookingId,debit:amount,credit:0});if(a?.ownership==='mitra'){let shareTotal=Number(b.partnerRate??a.partnerRate??0)*Number(b.days||0);let sharePart=b.total>0?Math.min(amount,amount*shareTotal/b.total):0;ledger.push({date:String(p.date||'').slice(0,10),account:'2101 Utang Mitra',note:'Bagian pemilik '+p.bookingId,debit:0,credit:sharePart});ledger.push({date:String(p.date||'').slice(0,10),account:'4201 Pendapatan Margin Mitra',note:'Margin '+p.bookingId,debit:0,credit:amount-sharePart})}else{ledger.push({date:String(p.date||'').slice(0,10),account:'4101 Pendapatan Sewa',note:'Pendapatan sewa '+p.bookingId,debit:0,credit:amount})}});
+let ledger=[];db.payments.forEach(p=>{let b=book(p.bookingId),a=b?car(b.carId):null,amount=Number(p.amount||0);ledger.push({date:String(p.date||'').slice(0,10),account:'1101 Kas/Bank',note:'Penerimaan pelanggan '+p.bookingId,debit:amount,credit:0});if(a?.ownership==='mitra'){let shareTotal=(Number(a.partnerRate||0)>0?Number(a.partnerRate):Number(b.partnerRate||0))*Number(b.days||0);let sharePart=b.total>0?Math.min(amount,amount*shareTotal/b.total):0;ledger.push({date:String(p.date||'').slice(0,10),account:'2101 Utang Mitra',note:'Bagian pemilik '+p.bookingId,debit:0,credit:sharePart});ledger.push({date:String(p.date||'').slice(0,10),account:'4201 Pendapatan Margin Mitra',note:'Margin '+p.bookingId,debit:0,credit:amount-sharePart})}else{ledger.push({date:String(p.date||'').slice(0,10),account:'4101 Pendapatan Sewa',note:'Pendapatan sewa '+p.bookingId,debit:0,credit:amount})}});
 db.expenses.forEach(x=>{ledger.push({date:x.date,account:'5101 Beban Operasional',note:x.note||x.category,debit:x.amount,credit:0});ledger.push({date:x.date,account:'1101 Kas/Bank',note:x.note||x.category,debit:0,credit:x.amount})});
 db.driverPayments.forEach(p=>{ledger.push({date:p.date,account:'5102 Beban Honor Driver',note:'Pembayaran driver '+p.bookingId,debit:p.amount,credit:0});ledger.push({date:p.date,account:'1101 Kas/Bank',note:'Pembayaran driver '+p.bookingId,debit:0,credit:p.amount})});
 db.partnerPayments.forEach(p=>{ledger.push({date:p.date,account:'2101 Utang Mitra',note:'Pembayaran mitra '+p.bookingId,debit:p.amount,credit:0});ledger.push({date:p.date,account:'1101 Kas/Bank',note:'Pembayaran mitra '+p.bookingId,debit:0,credit:p.amount})});
@@ -5824,7 +5829,7 @@ if ('serviceWorker' in navigator) {
 <div id="privateFleetModal" class="hidden" onclick="if(event.target===this)closePrivateFleetModal()">
   <div class="private-fleet-dialog">
     <div class="private-fleet-head">
-      <h3 style="margin:0;color:var(--gold)">Armada Milik Pribadi</h3>
+      <div style="display:flex;align-items:center;gap:9px"><h3 style="margin:0;color:var(--gold)">Armada Milik Pribadi</h3><span id="privateFleetTotal" class="badge">0 unit</span></div>
       <div class="private-fleet-tools">
         <input id="privateFleetSearch" type="search" placeholder="Cari ID, merk, model, atau no. polisi..." oninput="renderPrivateFleetRows()">
         <button type="button" class="btn small private-fleet-close" onclick="closePrivateFleetModal()" aria-label="Tutup" title="Tutup">×</button>
@@ -5843,7 +5848,7 @@ if ('serviceWorker' in navigator) {
 <div id="partnerFleetModal" class="hidden" onclick="if(event.target===this)closePartnerFleetModal()">
   <div class="private-fleet-dialog">
     <div class="private-fleet-head">
-      <h3 style="margin:0;color:var(--gold)">Armada Milik Mitra</h3>
+      <div style="display:flex;align-items:center;gap:9px"><h3 style="margin:0;color:var(--gold)">Armada Milik Mitra</h3><span id="partnerFleetTotal" class="badge">0 unit</span></div>
       <div class="private-fleet-tools">
         <input id="partnerFleetSearch" type="search" placeholder="Cari ID, merk, model, mitra, atau no. polisi..." oninput="renderPartnerFleetRows()">
         <button type="button" class="btn small private-fleet-close" onclick="closePartnerFleetModal()" aria-label="Tutup" title="Tutup">×</button>
