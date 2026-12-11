@@ -2001,6 +2001,23 @@ main{padding-left:178px!important;padding-right:14px!important}
   #bookingCustomerPopup .toolbar .actions button{width:100%;white-space:normal}
   #bookingCustomerPopup .tablewrap{max-height:65vh}
 }
+
+/* Dropdown pencarian pelanggan pada form Booking Sewa */
+#booking .booking-customer-picker{position:relative}
+#booking .booking-customer-suggestions{
+  position:absolute;z-index:1000;top:100%;left:0;right:0;
+  max-height:230px;overflow-y:auto;margin-top:3px;
+  background:var(--panel,#111c2e);border:1px solid var(--line,#334155);
+  border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.35);
+}
+#booking .booking-customer-option{
+  display:flex;width:100%;justify-content:space-between;align-items:center;
+  gap:10px;padding:9px 11px;border:0;border-bottom:1px solid rgba(148,163,184,.12);
+  background:transparent;color:var(--text,#f8fafc);text-align:left;cursor:pointer;
+}
+#booking .booking-customer-option:hover{background:rgba(59,130,246,.22)}
+#booking .booking-customer-option small{color:var(--muted,#94a3b8);white-space:nowrap}
+#booking .booking-customer-empty{padding:10px;color:var(--muted,#94a3b8);font-size:12px}
 </style></head>
 <body class="auth-required">
 <div id="authScreen" style="position:fixed;inset:0;z-index:1000;background:#0b1220;display:flex;align-items:center;justify-content:center;padding:18px">
@@ -2132,7 +2149,7 @@ main{padding-left:178px!important;padding-right:14px!important}
 </section>
 <section id="booking" class="hidden">
 <h2 id="bookingFormToggle">Booking Sewa</h2><div class="card no-print" id="bookingFormContainer"><form id="bookForm"><input type="hidden" id="bookEdit"><div class="formgrid">
-<div class="field"><label>Pelanggan</label><select id="bCust" required></select></div><div class="field"><label>Jumlah Unit Sewa</label><select id="bUnitCount"><option value="1">1 Unit</option><option value="2">2 Unit</option><option value="3">3 Unit</option><option value="4">4 Unit</option><option value="5">5 Unit</option><option value="6">6 Unit</option><option value="7">7 Unit</option><option value="8">8 Unit</option><option value="9">9 Unit</option><option value="10">10 Unit</option></select></div><div class="field"><label>Tanggal Awal Sewa</label><input type="date" id="bStart" required></div><div class="field"><label>Tanggal Akhir Sewa</label><input type="date" id="bEnd" required></div><div class="field"><label>Lama Sewa</label><input id="bDays" readonly placeholder="Otomatis"></div>
+<div class="field booking-customer-picker"><label>Pelanggan</label><input id="bCustSearch" type="text" placeholder="Ketik nama atau ID pelanggan..." autocomplete="off" required aria-autocomplete="list" aria-controls="bCustSuggestions"><div id="bCustSuggestions" class="booking-customer-suggestions hidden" role="listbox"></div><select id="bCust" required hidden aria-hidden="true" tabindex="-1"></select></div><div class="field"><label>Jumlah Unit Sewa</label><select id="bUnitCount"><option value="1">1 Unit</option><option value="2">2 Unit</option><option value="3">3 Unit</option><option value="4">4 Unit</option><option value="5">5 Unit</option><option value="6">6 Unit</option><option value="7">7 Unit</option><option value="8">8 Unit</option><option value="9">9 Unit</option><option value="10">10 Unit</option></select></div><div class="field"><label>Tanggal Awal Sewa</label><input type="date" id="bStart" required></div><div class="field"><label>Tanggal Akhir Sewa</label><input type="date" id="bEnd" required></div><div class="field"><label>Lama Sewa</label><input id="bDays" readonly placeholder="Otomatis"></div>
 </div><div id="bookingUnits" class="formgrid" style="margin-top:14px"></div>
 <div class="card" style="margin-top:12px;padding:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>Subtotal Harian Seluruh Unit</b><b id="bDailySubtotal">Rp0</b></div><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px"><b>Total Keseluruhan</b><b id="bGrandTotal">Rp0</b></div></div><div class="row" style="margin-top:12px"><button class="btn primary" type="submit" id="bookSubmitBtn">Simpan Booking</button><button class="btn" type="button" onclick="resetBookingForm()">Batal Edit</button><span class="muted" id="bookHint">Tanggal awal dan akhir dihitung sebagai hari sewa.</span></div></form></div>
 
@@ -3033,6 +3050,10 @@ function editBooking(id){
   const units=bookingUnitsOf(b);
   $('bookEdit').value=b.id;
   $('bCust').value=b.customerId||'';
+  if($('bCustSearch')){
+    const selectedOption=[...$('bCust').options].find(option=>option.value===(b.customerId||''));
+    $('bCustSearch').value=selectedOption?`${selectedOption.text} (${selectedOption.value})`:'';
+  }
   $('bStart').value=String(b.start||'').slice(0,10);
   $('bEnd').value=String(b.end||'').slice(0,10);
   $('bUnitCount').value=String(units.length);
@@ -4382,6 +4403,11 @@ if($('dashboardExpenseTotal'))$('dashboardExpenseTotal').textContent=money(dashb
 if($('dashboardExpenseTimeline'))$('dashboardExpenseTimeline').innerHTML=dashboardExpenseItems.slice(0,12).map(x=>`<div class="expense-timeline-item"><span class="expense-timeline-dot"></span><div class="expense-timeline-content"><div class="expense-timeline-date">${esc(formatDateDMY(x.date||''))}</div><strong>${esc(x.category||'Pengeluaran')}</strong><div class="muted">${esc(x.note||'-')}</div></div><b class="expense-timeline-amount">${money(x.amount)}</b></div>`).join('')||'<div class="muted" style="padding:12px 0">Belum ada pengeluaran pada bulan ini.</div>';
 
 $('bCust').innerHTML='<option value="">Pilih pelanggan</option>'+db.customers.filter(x=>x.status==='Aktif').map(x=>`<option value="${esc(x.id)}">${esc(x.nama)}</option>`).join('');
+const selectedBookingCustomer=$('bCust').value;
+if(selectedBookingCustomer&&$('bCustSearch')){
+  const selectedOption=[...$('bCust').options].find(option=>option.value===selectedBookingCustomer);
+  $('bCustSearch').value=selectedOption?`${selectedOption.text} (${selectedOption.value})`:'';
+}
 $('bUnitCount').value='1';renderBookingUnits(1);
 const monthFilter=$('bookingMonthFilter')?.value||'';
 const yearSelect=$('bookingYearFilter');
@@ -5825,6 +5851,54 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+function renderBookingCustomerSuggestions(){
+  const input=document.getElementById('bCustSearch');
+  const select=document.getElementById('bCust');
+  const list=document.getElementById('bCustSuggestions');
+  if(!input||!select||!list)return;
+  const query=String(input.value||'').trim().toLowerCase();
+  const matches=[...select.options].slice(1).filter(option=>
+    !query || `${option.text} ${option.value}`.toLowerCase().includes(query)
+  ).slice(0,30);
+  list.innerHTML=matches.length?matches.map(option=>
+    `<button type="button" class="booking-customer-option" role="option" data-customer-id="${esc(option.value)}"><span>${esc(option.text)}</span><small>${esc(option.value)}</small></button>`
+  ).join(''):'<div class="booking-customer-empty">Pelanggan tidak ditemukan</div>';
+  list.classList.remove('hidden');
+}
+document.addEventListener('focusin',event=>{
+  if(event.target?.id==='bCustSearch')renderBookingCustomerSuggestions();
+});
+document.addEventListener('input',event=>{
+  if(event.target?.id!=='bCustSearch')return;
+  document.getElementById('bCust').value='';
+  renderBookingCustomerSuggestions();
+});
+document.addEventListener('click',event=>{
+  const option=event.target.closest?.('.booking-customer-option');
+  const list=document.getElementById('bCustSuggestions');
+  const input=document.getElementById('bCustSearch');
+  const select=document.getElementById('bCust');
+  if(option&&list&&input&&select){
+    const id=option.dataset.customerId||'';
+    const match=[...select.options].find(item=>item.value===id);
+    if(match){
+      select.value=id;
+      input.value=`${match.text} (${match.value})`;
+      list.classList.add('hidden');
+    }
+    return;
+  }
+  if(!event.target.closest?.('.booking-customer-picker'))list?.classList.add('hidden');
+});
+document.addEventListener('keydown',event=>{
+  if(event.target?.id!=='bCustSearch')return;
+  if(event.key==='Escape')document.getElementById('bCustSuggestions')?.classList.add('hidden');
+  if(event.key==='Enter'){
+    const first=document.querySelector('#bCustSuggestions .booking-customer-option');
+    if(first){event.preventDefault();first.click();}
+  }
+});
 </script>
 <div id="privateFleetModal" class="hidden" onclick="if(event.target===this)closePrivateFleetModal()">
   <div class="private-fleet-dialog">
